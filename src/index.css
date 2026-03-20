@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 220 20% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
+
+    --primary: 220 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 14%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 220 14% 93%;
+    --accent-foreground: 220 20% 14%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 220 70% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 10% 30%;
+    --sidebar-primary: 220 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 60% 96%;
+    --sidebar-accent-foreground: 220 70% 45%;
+    --sidebar-border: 220 13% 93%;
+    --sidebar-ring: 220 70% 50%;
+
+    /* Part 2 topic colors (13–19) */
+    --topic-trig: 210 80% 55%;
+    --topic-stereo: 160 60% 42%;
+    --topic-ineq: 30 90% 52%;
+    --topic-geom: 280 60% 55%;
+    --topic-econ: 340 70% 52%;
+    --topic-param: 190 70% 45%;
+    --topic-olymp: 0 70% 55%;
+
+    /* Part 1 topic colors (1–12) */
+    --topic-p1-1: 220 65% 58%;
+    --topic-p1-2: 245 55% 58%;
+    --topic-p1-3: 170 55% 42%;
+    --topic-p1-4: 35 80% 52%;
+    --topic-p1-5: 200 70% 50%;
+    --topic-p1-6: 310 55% 52%;
+    --topic-p1-7: 150 60% 40%;
+    --topic-p1-8: 15 70% 52%;
+    --topic-p1-9: 260 55% 55%;
+    --topic-p1-10: 180 60% 45%;
+    --topic-p1-11: 330 60% 50%;
+    --topic-p1-12: 50 70% 48%;
+  }
+
+  .dark {
+    --background: 222 20% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 222 18% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 222 18% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 220 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 16%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 220 14% 16%;
+    --muted-foreground: 220 10% 56%;
+
+    --accent: 220 14% 18%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 18%;
+    --input: 220 13% 18%;
+    --ring: 220 70% 55%;
+
+    --sidebar-background: 222 18% 9%;
+    --sidebar-foreground: 210 10% 70%;
+    --sidebar-primary: 220 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 14%;
+    --sidebar-accent-foreground: 220 70% 60%;
+    --sidebar-border: 220 13% 16%;
+    --sidebar-ring: 220 70% 55%;
+
+    --topic-trig: 210 75% 60%;
+    --topic-stereo: 160 55% 50%;
+    --topic-ineq: 30 85% 58%;
+    --topic-geom: 280 55% 62%;
+    --topic-econ: 340 65% 58%;
+    --topic-param: 190 65% 52%;
+    --topic-olymp: 0 65% 60%;
+
+    --topic-p1-1: 220 60% 65%;
+    --topic-p1-2: 245 50% 65%;
+    --topic-p1-3: 170 50% 50%;
+    --topic-p1-4: 35 75% 58%;
+    --topic-p1-5: 200 65% 58%;
+    --topic-p1-6: 310 50% 60%;
+    --topic-p1-7: 150 55% 48%;
+    --topic-p1-8: 15 65% 58%;
+    --topic-p1-9: 260 50% 62%;
+    --topic-p1-10: 180 55% 52%;
+    --topic-p1-11: 330 55% 58%;
+    --topic-p1-12: 50 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Micro-animation utilities */
+@layer components {
+  .card-hover {
+    @apply transition-all duration-200 ease-out;
+  }
+  .card-hover:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 20px -4px hsl(var(--foreground) / 0.08);
+  }
+}
+
+/* Sidebar collapsible animation */
+[data-sidebar="content"] [data-state="open"] > [data-radix-collapsible-content] {
+  animation: sidebar-expand 0.2s ease-out;
+}
+[data-sidebar="content"] [data-state="closed"] > [data-radix-collapsible-content] {
+  animation: sidebar-collapse 0.15s ease-out;
+}
+
+@keyframes sidebar-expand {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+}
+@keyframes sidebar-collapse {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Sidebar menu item hover & active transitions */
+[data-sidebar="menu-button"] {
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+[data-sidebar="menu-button"]:active {
+  transform: scale(0.98);
+}

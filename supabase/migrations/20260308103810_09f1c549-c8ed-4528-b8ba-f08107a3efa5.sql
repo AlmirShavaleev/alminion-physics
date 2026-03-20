@@ -1,0 +1,1 @@
+ALTER TABLE public.homework_submissions ADD COLUMN teacher_comment text DEFAULT NULL;
